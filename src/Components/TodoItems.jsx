@@ -1,43 +1,59 @@
-import './CSS/TodoItems.css'
-import tick from './Assets/tick.png'
-import not_tick from './Assets/not_tick.png'
-import cross from './Assets/cross.png'
+import { memo } from "react";
+import './CSS/TodoItems.css';
+import tick from './Assets/tick.png';
+import not_tick from './Assets/not_tick.png';
+import cross from './Assets/cross.png';
 
-export const TodoItems = ({no,display,text,setTodos}) => {
+/**
+ * Componente encargado de mostrar cada tarea individual dentro de la lista 
+ * Se envuelve en React.memo para evitar volver a dibujarlo cuando otras tareas cambian 
+ * 
+ * @param {Object} props
+ * @param {number} props.id - Identificador unico de la tarea 
+ * @param {boolean} props.completed - Indica si la tarea ya esta marcada como lista 
+ * @param {string} props.text - Texto descriptivo de la tarea
+ * @param {Function} props.onToggle - Funcion para cambiar el estado entre pendiente y completada 
+ * @param {Function} props.onDelete - Funcion para borrar la tarea de la lista 
+ */
+export const TodoItems = memo(({ id, completed, text, onToggle, onDelete }) => {
+    return (
+        <li className="todoitems">
+            {/* Botón semántico que permite interactuar tanto con clic como con el teclado (Tab, Enter, Espacio) */}
+            <button
+              type="button"
+              className={`todoitems-container ${completed ? 'line-through' : ''}`}
+              onClick={ () => onToggle(id)}
+              aria-pressed={completed}
+              aria-label={
+                completed
+                ? `Marcar "${text}" como pendiente`
+                : `Marcar "${text}" como completada`
+              }
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+                {/* Imagen decorativa: se oculta a los lectores de pantalla porque el boton ya explica la accion */}
+                <img src= {completed ? tick : not_tick} alt="" aria-hidden="true" />
+                <span className="todoitems-text">{text}</span>
+            </button>
+            {/* Boton accesible para borrar la tarea */}
+            <button
+              type="button"
+              className="todoitems-cross-icon"
+              onClick={() => onDelete(id)}
+              aria-label={`Eliminar tarea "${text}"`}
+              style={{ background: 'none', border:'none', cursor: 'pointer'}}
+              >
+                <img src={cross} alt="" aria-hidden="true" />
+            </button>
+        </li>
+    );
+});
 
-    const deleteTodo = () => {
-        let data = JSON.parse(localStorage.getItem("todos"));
-        data = data.filter((todo) => todo.no!==no);
-        setTodos(data);
-
-    }
-
-const toggle = (no) =>{
-    let data = JSON.parse(localStorage.getItem("todos"));
-    for(let i = 0;i < data.length;i++)
-    {
-      if(data[i].no===no){
-        if(data[i].display===""){
-            data[i].display = "line-through";
-        }
-        else
-        {
-            data[i].display = "";
-        }
-        break;
-      }
-    }
-    setTodos(data);
-}
-
-
-  return (
-    <div className='todoitems'>
-        <div className={`todoitems-container ${display}`} onClick={() => toggle(no)}>
-            {display===""?<img src={not_tick} alt="" />:<img src={tick} alt="" />}
-            <div className="todoitems-text">{text}</div>
-        </div>
-        <img className='todoitems-cross-icon' onClick={()=>{deleteTodo(no)}} src={cross} alt="" />
-    </div>
-  )
-}
+//Nombre para identificar el componente facilmente en React DevTools
+TodoItems.displayName = 'TodoItems';

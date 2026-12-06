@@ -35,14 +35,14 @@
 }
 .todo-add-btn{
     border-radius: 50px;
-    background: #ff6739;
+    background: #c83e10;
     width: 187px;
     height: 80px;
     display: flex;
     justify-content: center;
     align-items: center;
     margin-left: -100px;
-    color: #fff;
+    color: #ffffff;
     font-size: 26px;
     font-weight: 600;
     cursor: pointer;
