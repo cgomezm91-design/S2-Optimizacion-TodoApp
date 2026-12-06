@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
  * 
  * @param {string} key - Clave con la que se guarda la informacion en localStorage 
  * @param {*} initialValue - Valor inicial por defecto si no hay nada guardado o si ocurre un error 
- * @returns {[*, Function]} - Arreglo con el valor guardado y la funcion para actualizarlo 
+ * @returns {[*, Function]}  Arreglo con el valor guardado y la funcion para actualizarlo 
  */
 export function useLocalStorage(key, initialValue) {
     //Inicializacion diferida, lee localStorage unicamente en la primera carga del componente 
