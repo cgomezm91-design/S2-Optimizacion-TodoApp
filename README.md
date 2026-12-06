@@ -1,77 +1,23 @@
-# 📘 react-vite-todo-app
+# To-Do List - Optimización, Pruebas y Refactorización
 
-A simple and modern **To-Do List** web application built using **React** and **Vite**.  
-It allows users to manage daily tasks efficiently with an intuitive interface and local storage support.
+Aplicación frontend desarrollada en **React + Vite**, optimizada en rendimiento, accesibilidad y estructura de código, validada con pruebas funcionales automatizadas.
 
----
+## Enlaces del proyecto
+- **Despliegue en producción (Netlify):** [https://s2-optimizacion-todoapp.netlify.app/](https://s2-optimizacion-todoapp.netlify.app/)
+- **Repositorio en GitHub:** [https://github.com/cgomezm91-design/S2-Optimizacion-TodoApp.git](https://github.com/cgomezm91-design/S2-Optimizacion-TodoApp.git)
 
-## 🔧 Technologies Used
+## Mejoras aplicadas
+- **Accesibilidad:** Migración a HTML semántico (`<main>`, `<h1>`, `<form>`, `<button>`, `<ul>`), etiquetas `aria-label`, soporte de teclado y mejora de contraste.
+- **Rendimiento:** Eliminación de lecturas redundantes a `localStorage`, reemplazo de `key={index}` por identificadores únicos, eliminación de `setTimeout` y memorización con `React.memo` y `useCallback`.
+- **Estructura:** Extracción de la persistencia a un hook personalizado (`src/hooks/useLocalStorage.js`) con manejo de errores (`try/catch`) y validación de entradas vacías.
 
-- ⚛️ React
-- ⚡ Vite
-- 🧠 JavaScript (ES6+)
-- 🎨 HTML & CSS
-- 🗂️ LocalStorage
-
----
-
-## ✨ Features
-
-- Add, edit, and delete tasks
-- Mark tasks as completed
-- Task list persists using localStorage
-- Clean and responsive UI
-- Organized component structure
-
----
-🧾 Project Structure
-react-vite-todo-app/
-├── public/                # Static assets
-├── src/
-│   ├── components/        # Reusable components
-│   ├── App.jsx            # Main App
-│   └── main.jsx           # Entry point
-├── index.html
-├── README.md
-└── package.json
-
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally:
-
+## Comandos de ejecución
 ```bash
-# Clone the repository
-git clone https://github.com/soumyap-dev/react-vite-todo-app.git
-
-# Navigate into the project directory
-cd react-vite-todo-app
-
-# Install dependencies
+# Instalar dependencias
 npm install
 
-# Start the development server
+# Ejecutar en modo desarrollo
 npm run dev
-The app will be available at [http://localhost:4000/]
-📌 Notes
-This is a beginner-friendly project ideal for learning and showcasing React fundamentals.
 
-No backend integration — all data is stored locally in the browser.
-
-📄 License
-This project is open source and available under the MIT License.
-👨‍💻 Author
-Built with ❤️ by Soumya Ranjan Sarangi
-  •🔗 GitHub
-  •🔗 LinkedIn
-⭐ Support
-If you like this project, give it a ⭐ on GitHub — it really helps!
-
-
----
-
-
-
-
+# Ejecutar pruebas automatizadas con reporte de cobertura
+npm run test:coverage
